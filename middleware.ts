@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from 'next/server'
 import { updateSession } from '@/lib/supabase/middleware'
 
 // Routes that don't require authentication
-const PUBLIC_ROUTES = ['/login']
+const PUBLIC_ROUTES = ['/login', '/manifest.json', '/sw.js']
 const PUBLIC_PREFIXES = ['/api/auth', '/_next', '/favicon.ico']
 
 export async function middleware(request: NextRequest) {
@@ -39,6 +39,6 @@ export const config = {
      * - favicon.ico (favicon file)
      * Feel free to modify this pattern to include more paths.
      */
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|manifest\\.json|sw\\.js|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 }
