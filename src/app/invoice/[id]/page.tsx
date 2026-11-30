@@ -1,4 +1,4 @@
-import { Receipt, CheckCircle2, Clock } from 'lucide-react'
+import { Receipt } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import { formatCurrency, formatDate } from '@/lib/utils'
 import { PublicPaymentConfirm } from '@/components/invoice/public-payment-confirm'
@@ -150,66 +150,9 @@ export default async function PublicInvoicePreviewPage({
           </div>
         </div>
 
-        {/* Payment History */}
-        <div className="bg-white rounded-xl border border-[#E5E5E0] overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#E5E5E0] bg-gray-50/70 flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[#1A1A1A]">Riwayat Pembayaran</h2>
-            <span className="text-xs text-gray-500">{invoice.payments.length}x</span>
-          </div>
-
-          {invoice.payments.length === 0 ? (
-            <div className="p-6 text-center text-xs text-gray-400">
-              <Clock size={24} className="mx-auto mb-1.5 text-gray-300" />
-              Belum ada pembayaran tercatat
-            </div>
-          ) : (
-            <div className="divide-y divide-[#E5E5E0]">
-              {invoice.payments.map((p) => {
-                const proofMatch = p.notes?.match(/https?:\/\/\S+/)
-                const proofUrl = proofMatch?.[0]
-                const cleanNote = p.notes
-                  ?.replace(/\s*\|\s*Bukti:\s*https?:\/\/\S+/i, '')
-                  .replace(/^Bukti:\s*https?:\/\/\S+/i, '')
-                  .trim()
-
-                return (
-                  <div key={p.id} className="p-3.5 flex items-center justify-between gap-2">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <CheckCircle2 size={14} className="text-[#16A34A]" />
-                        <span className="text-sm font-semibold text-[#1A1A1A]">
-                          {formatCurrency(Number(p.amount))}
-                        </span>
-                        <span className="text-[11px] uppercase px-2 py-0.5 rounded bg-gray-100 text-gray-600 font-medium">
-                          {p.payment_method}
-                        </span>
-                      </div>
-                      {cleanNote && <p className="text-xs text-gray-500 mt-1">{cleanNote}</p>}
-                      {proofUrl && (
-                        <a
-                          href={proofUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-block text-xs font-medium text-[#16A34A] hover:underline mt-1"
-                        >
-                          Lihat Bukti Pembayaran
-                        </a>
-                      )}
-                    </div>
-                    <span className="text-xs text-gray-400 shrink-0">{formatDate(p.created_at)}</span>
-                  </div>
-                )
-              })}
-            </div>
-          )}
-        </div>
-
         {/* Konfirmasi Pembayaran */}
         {isUnpaid && remainingAmount > 0 && (
-          <PublicPaymentConfirm
-            invoiceId={invoice.id}
-            remainingAmount={remainingAmount}
-          />
+          <PublicPaymentConfirm invoiceId={invoice.id} />
         )}
       </div>
     </div>

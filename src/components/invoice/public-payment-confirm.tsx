@@ -4,16 +4,13 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Upload, CheckCircle2, Loader2, X } from 'lucide-react'
 import { toast } from '@/hooks/use-toast'
-import { formatCurrency } from '@/lib/utils'
 
 interface PublicPaymentConfirmProps {
   invoiceId: string
-  remainingAmount: number
 }
 
 export function PublicPaymentConfirm({
   invoiceId,
-  remainingAmount,
 }: PublicPaymentConfirmProps) {
   const router = useRouter()
   const [paymentMethod, setPaymentMethod] = useState<'transfer' | 'qris' | 'cash'>('transfer')
@@ -90,16 +87,7 @@ export function PublicPaymentConfirm({
 
   return (
     <div className="bg-white rounded-xl border border-[#E5E5E0] p-4 space-y-4">
-      <div>
-        <h2 className="text-sm font-bold text-[#1A1A1A]">Konfirmasi Pembayaran</h2>
-        <p className="text-xs text-gray-500 mt-0.5">
-          Kirim bukti pelunasan sebesar{' '}
-          <span className="font-semibold text-[#1A1A1A]">
-            {formatCurrency(remainingAmount)}
-          </span>{' '}
-          untuk menandai invoice ini lunas.
-        </p>
-      </div>
+      <h2 className="text-sm font-bold text-[#1A1A1A]">Konfirmasi Pembayaran</h2>
 
       <form onSubmit={handleSubmit} className="space-y-3.5">
         <div>
