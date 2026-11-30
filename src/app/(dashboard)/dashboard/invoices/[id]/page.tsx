@@ -346,23 +346,42 @@ export default function InvoiceDetailPage() {
             </div>
           ) : (
             <div className="divide-y divide-[#E5E5E0]">
-              {invoice.payments.map((p) => (
-                <div key={p.id} className="p-3.5 flex items-center justify-between">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 size={14} className="text-[#16A34A]" />
-                      <span className="text-sm font-semibold text-[#1A1A1A]">
-                        {formatCurrency(p.amount)}
-                      </span>
-                      <span className="text-[11px] uppercase px-2 py-0.5 rounded bg-gray-100 text-gray-600 font-medium">
-                        {p.payment_method}
-                      </span>
+              {invoice.payments.map((p) => {
+                const proofMatch = p.notes?.match(/https?:\/\/\S+/)
+                const proofUrl = proofMatch?.[0]
+                const cleanNote = p.notes
+                  ?.replace(/\s*\|\s*Bukti:\s*https?:\/\/\S+/i, '')
+                  .replace(/^Bukti:\s*https?:\/\/\S+/i, '')
+                  .trim()
+
+                return (
+                  <div key={p.id} className="p-3.5 flex items-center justify-between gap-2">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle2 size={14} className="text-[#16A34A]" />
+                        <span className="text-sm font-semibold text-[#1A1A1A]">
+                          {formatCurrency(p.amount)}
+                        </span>
+                        <span className="text-[11px] uppercase px-2 py-0.5 rounded bg-gray-100 text-gray-600 font-medium">
+                          {p.payment_method}
+                        </span>
+                      </div>
+                      {cleanNote && <p className="text-xs text-gray-500 mt-1">{cleanNote}</p>}
+                      {proofUrl && (
+                        <a
+                          href={proofUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block text-xs font-medium text-[#16A34A] hover:underline mt-1"
+                        >
+                          Lihat Bukti Pembayaran
+                        </a>
+                      )}
                     </div>
-                    {p.notes && <p className="text-xs text-gray-500 mt-1">{p.notes}</p>}
+                    <span className="text-xs text-gray-400 shrink-0">{formatDate(p.created_at)}</span>
                   </div>
-                  <span className="text-xs text-gray-400">{formatDate(p.created_at)}</span>
-                </div>
-              ))}
+                )
+              })}
             </div>
           )}
         </div>
