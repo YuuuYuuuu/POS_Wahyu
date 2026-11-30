@@ -5,7 +5,7 @@ import type { TransactionStatus } from '@/types'
 
 export const dynamic = 'force-dynamic'
 
-const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const UUID_EXTRACT_REGEX = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i
 
 function StatusBadge({ status }: { status: TransactionStatus }) {
   const configs: Record<TransactionStatus, { label: string; className: string }> = {
@@ -27,11 +27,12 @@ export default async function PublicInvoicePreviewPage({
 }: {
   params: { id: string }
 }) {
-  const isValidUuid = UUID_REGEX.test(params.id)
+  const decodedId = decodeURIComponent(params.id)
+  const validId = decodedId.match(UUID_EXTRACT_REGEX)?.[0] ?? null
 
-  const invoice = isValidUuid
+  const invoice = validId
     ? await prisma.transaction.findUnique({
-        where: { id: params.id },
+        where: { id: validId },
         include: {
           customer: {
             select: { name: true, phone: true },

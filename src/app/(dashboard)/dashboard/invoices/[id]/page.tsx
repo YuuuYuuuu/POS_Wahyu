@@ -167,8 +167,8 @@ export default function InvoiceDetailPage() {
     }
 
     try {
-      await navigator.clipboard.writeText(`${summaryText}\n${url}`)
-      toast({ variant: 'success', title: 'Disalin', description: 'Link & ringkasan invoice disalin ke clipboard' })
+      await navigator.clipboard.writeText(url)
+      toast({ variant: 'success', title: 'Disalin', description: 'Link invoice disalin ke clipboard' })
     } catch {
       toast({ variant: 'destructive', title: 'Gagal', description: 'Tidak dapat menyalin link' })
     }
