@@ -150,7 +150,7 @@ export default function InvoiceDetailPage() {
 
   const handleShare = async () => {
     if (!invoice) return
-    const url = window.location.href
+    const url = `${window.location.origin}/invoice/${invoice.id}`
     const summaryText = `Invoice ${invoice.invoice_number}\nTotal: ${formatCurrency(invoice.total_amount)}\nStatus: ${invoice.status === 'paid' ? 'Lunas' : 'Belum Lunas'}`
 
     if (navigator.share) {

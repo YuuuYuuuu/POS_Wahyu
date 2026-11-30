@@ -3,7 +3,7 @@ import { updateSession } from '@/lib/supabase/middleware'
 
 // Routes that don't require authentication
 const PUBLIC_ROUTES = ['/login', '/manifest.json', '/sw.js']
-const PUBLIC_PREFIXES = ['/api/auth', '/_next', '/favicon.ico']
+const PUBLIC_PREFIXES = ['/api/auth', '/_next', '/favicon.ico', '/invoice']
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
